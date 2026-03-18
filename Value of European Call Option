@@ -1,0 +1,27 @@
+#binomial model of European Call Option
+r = 0.25 # underlying interest rate
+u = 4 # up factor
+d = 1/u # down factor
+p_real = 2/3 # real coin toss odds of heads
+q_real = 1/3 # real coin toss odds of tails
+p = (1+r-d)/(u-d) # risk neutral probability of heads
+q = 1-p # risk neutral probability of tails
+S_o = 4  #initial stock price
+N = 510 # number of periods
+K = 5 # strike price
+V_N = [] #list of final values of option which there will be N+1
+for n in range(N+1):
+    V_N.append(max((u**n)*(d**(N-n)*S_o)-K,0))
+V_N.sort(reverse=False)
+print(V_N)
+
+for k in range(N): # number of times doing process, so k=1 is first time, k=2 second, and so on
+    if k>0:
+        V_before = [] # placeholder
+        for n in range(N + 2-k):
+            if n > 0:
+                V_before.append((p * V_N[n] + q * V_N[n - 1]) / (1 + r))
+        V_N = V_before # repopulate V_N with new values so that we can make a recursion
+        print(V_N)
+Value = (p * V_N[0] + q * V_N[1]) / (1 + r)
+print(Value)
